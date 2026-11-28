@@ -35,7 +35,7 @@ static void rgb2hsv(int r,int g,int b,int*h,int*s,int*v){
 }
 
 static int g_pending_changed;
-static int g_pending_rgb = 0xF23260;   /* last live colour; persisted on slider release */
+static int g_pending_rgb = 0x0A84FF;   /* last live colour; persisted on slider release */
 
 
 /* a slider moved -> recompute colour, preview + apply LIVE (no cfg write on drag). */
@@ -72,8 +72,8 @@ static void dynamic_cb(lv_event_t *e){
 /* seed the sliders + preview from the saved colour (called on open) */
 void colorpick_open(void){
     g_pending_changed = 0;
-    int mode = cfg_get_int("accent_mode", 0);
-    int rgb  = cfg_get_int("accent_color", 0xF23260);
+    int mode = cfg_get_int("accent_mode", 1);
+    int rgb  = cfg_get_int("accent_color", 0x0A84FF);
     int h,s,v; rgb2hsv((rgb>>16)&0xFF,(rgb>>8)&0xFF,rgb&0xFF,&h,&s,&v);
     g_loading = 1;
     if(g_hsl) lv_slider_set_value(g_hsl, h, LV_ANIM_OFF);

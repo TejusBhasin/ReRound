@@ -31,6 +31,7 @@
 #include "fb_pan.h"
 #include "controls.h"
 #include "screens.h"
+#include "reround_lock.h"
 #include "modes.h"
 #include "receiver.h"
 #include "device_names_ui.h"
@@ -5001,6 +5002,7 @@ int main(int argc, char **argv){
       void system_ota_auto_init(void); system_ota_auto_init(); }   /* system.c: proves a trial OTA build healthy after 15 s */
     if(getenv("DISKOS_THEME_RELOAD")) unsetenv("DISKOS_THEME_RELOAD");   /* a theme re-launch: no boot splash */
     else splash_start();
+    reround_lock_init();
     /* Init is complete. Force the FIRST FRAME to actually paint (lv_refr_now flushes
      * synchronously on this fb), then disarm the boot watchdog - a painted frame, not
      * merely "lv_timer_handler returned", is what proves we're alive. Log BEFORE
@@ -5224,10 +5226,16 @@ int main(int argc, char **argv){
             last_activity = lv_tick_get();   /* using an app counts as activity */
         }
 
+        reround_lock_tick(last_activity);
         if(g_touch){
             lv_indev_state_t ts = lv_indev_get_state(g_touch);
             lv_point_t p; lv_indev_get_point(g_touch, &p);
-            if(shutdown_touch){
+            if(reround_lock_is_locked()){
+                edge_back = 0; nav_press_ok = 0; rim_state = RIM_IDLE; rim_scroller = NULL; rim_cover = 0;
+                albumwall_drag_cancel(); cover_tap = fsart_touch = sleep_touch = woke = 0; modal_touch = 0;
+                prev_ts = ts;
+                last_activity = lv_tick_get();
+            } else if(shutdown_touch){
                 edge_back = 0; nav_press_ok = 0;
                 rim_state = RIM_IDLE; rim_scroller = NULL; rim_cover = 0;
                 albumwall_drag_cancel();

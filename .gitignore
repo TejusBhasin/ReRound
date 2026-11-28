@@ -130,3 +130,7 @@ build/release/
 *.log
 *.tmp
 .DS_Store
+
+# ReRound per-clone private setup (PIN source and owner contact details)
+/config/device.local.json
+/ui/reround_config.local.h

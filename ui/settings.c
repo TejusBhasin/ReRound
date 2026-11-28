@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /* Copyright (C) 2026 diskOS contributors */
 #include "screens.h"
+#include "reround_lock.h"
+#include "reround_config.h"
 #include "theme.h"
 #include "theme_kit.h"
 #include "config.h"
@@ -118,6 +120,9 @@ void ui_set_maxvol(int v);
 void ui_set_balance(int v);
 
 static void apply_open_colorpick(int v){ (void)v; colorpick_open(); }   /* seed sliders from cfg + open */
+static const char *const OPT_LOCKTIME[] = { "Off", "15 sec", "30 sec", "1 min", "2 min", "5 min", "10 min", "15 min", "30 min" };
+static void apply_lock_timeout(int v){ reround_lock_set_timeout(v); }
+static void apply_lock_now(int v){ (void)v; reround_lock_now(); }
 static void apply_debug_mode(int v){ (void)v; debug_open(); }           /* Settings -> Device -> Debug Mode */
 static void apply_artcache(int v){ ui_set_prewarm_mode(v); }   /* every mode preloads album covers; the mode picks the per-track sweep */
 void ui_sd_quiesce_begin(void); int ui_sd_quiesce_drained(void); void ui_sd_quiesce_end(void);   /* main.c: Restart card drain */
@@ -656,7 +661,7 @@ void settings_apply_startup(int restore_brightness){
     controls_startup_mirror();     /* the player's Screen rotation and volume-key actions */
     cfg_set_int("sleep_idx", 0);   /* never auto-arm a sleep timer across reboots */
     apply_boot_default(cfg_get_int("boot_default", 0));  /* keep the boot-hook flag in sync */
-    ui_set_accent_config(cfg_get_int("accent_mode", 0), cfg_get_int("accent_color", 0xF23260));
+    ui_set_accent_config(cfg_get_int("accent_mode", 1), cfg_get_int("accent_color", 0x0A84FF));
     ui_set_prewarm_mode(cfg_get_int("artcache", 0));     /* default "Covers only". Mode only: the boot album walk
                                                           * starts later, behind the SD-features gate (main.c) */
 }
@@ -782,6 +787,8 @@ static const setting_t TABLE[] = {
     { "Device", "Language and clock", "Set Date & Time", ST_ACTION, NULL, 0,0,0, NULL,0, LV_SYMBOL_RIGHT, apply_open_datetime, 0 },
     { "Device", "Language and clock", "Time Zone",   ST_CHOICE, "tz_idx", 0,0,0, TZ_LABEL, TZ_COUNT, NULL, apply_timezone, 0 },
     { "Device", "Language and clock", "24-Hour Time", ST_TOGGLE, "time_24h",  0,1,1, NULL, 0, NULL, apply_time, 1 },
+    { "Device", "Security", "Lock Timeout", ST_CYCLER, "reround_lock_timeout", 0,0,0, OPT_LOCKTIME, 9, NULL, apply_lock_timeout, REROUND_LOCK_TIMEOUT_DEFAULT, "Set the idle time before the PIN lock appears." },
+    { "Device", "Security", "Lock Now", ST_ACTION, NULL, 0,0,0, NULL,0, LV_SYMBOL_RIGHT, apply_lock_now, 0, "Locks the screen until the configured PIN is entered." },
     { "Device", "Startup", "Default UI",  ST_CYCLER, "boot_default", 0,0,0, OPT_BOOTDEF, 2, NULL, apply_boot_default, 0 },
     { "Device", "Information", "Device Info", ST_ACTION, NULL, 0,0,0, NULL,0, LV_SYMBOL_RIGHT, system_about_open, 0 },
     { "Device", "Updates", "Allow diskOS Updates", ST_TOGGLE, "ota_allow", 0,1,1, NULL, 0, NULL, system_ota_allow_changed, 1 },

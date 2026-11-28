@@ -1538,8 +1538,8 @@ static int g_accent_gray = 0;   /* currently showing the idle/no-track neutral *
 /* Accent config, mirrored from settings (read on the UI thread + art workers).
  * mode 0 = dynamic (album-art OKLab); 1 = static (fixed user colour: no OKLab
  * compute, no SONG.ACCENT read/write). g_accent_color is 0xRRGGBB. */
-static _Atomic int g_accent_mode = 0;   /* read by art worker/prewarm threads -> atomic */
-static uint32_t    g_accent_color = 0xF23260;   /* UI-thread only */
+static _Atomic int g_accent_mode = 1;   /* read by art worker/prewarm threads -> atomic */
+static uint32_t    g_accent_color = 0x0A84FF;   /* UI-thread only */
 static uint32_t    g_static_last  = 0xFFFFFFFFu; /* last static accent actually applied (skip redundant re-applies) */
 int ui_accent_is_static(void){ return g_accent_mode == 1; }   /* worker/prewarm gate */
 

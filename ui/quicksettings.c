@@ -37,7 +37,7 @@ LV_FONT_DECLARE(font_icons_20)          /* FontAwesome 20px - EQ + Search glyphs
 #define QS_MAX_TILES 6                  /* grid holds two rows of three */
 
 /* ---- tile palette ---------------------------------------------------------------------------- */
-enum { QT_WIFI, QT_BT, QT_EQ, QT_SEARCH, QT_RESCAN, QT_MODE, QT_SCREENOFF,
+enum { QT_WIFI, QT_BT, QT_EQ, QT_SEARCH, QT_RESCAN, QT_MODE, QT_SCREENOFF, QT_APPEARANCE,
        QT_SHUFFLE, QT_FAV, QT_LYRICS, QT_TIMER, QT_GAPLESS, QT_GAIN, QT_DRE, QT_RG, QT_OUTDOOR, QT_THEME,
        QT_BEAM, QT_COUNT };
 
@@ -56,8 +56,9 @@ static const qtile_t QTILES[QT_COUNT] = {
     [QT_EQ]        = { "qs_t_eq",        "EQ",         WI_EQ,               THEME_FONT_ICON_20,         1, 1 },
     [QT_SEARCH]    = { "qs_t_search",    "Search",     WI_SEARCH,           THEME_FONT_ICON_20,         1, 0 },
     [QT_RESCAN]    = { "qs_t_rescan",    "Rescan",     LV_SYMBOL_REFRESH,   THEME_FONT_UI_20, 1, 0 },
-    [QT_MODE]      = { "qs_t_mode",      "Source",     LV_SYMBOL_AUDIO,     THEME_FONT_UI_20, 1, 0 },
+    [QT_MODE]      = { "qs_t_mode",      "Source",     LV_SYMBOL_AUDIO,     THEME_FONT_UI_20, 0, 0 },
     [QT_SCREENOFF] = { "qs_t_screenoff", "Screen off", LV_SYMBOL_EYE_CLOSE, THEME_FONT_UI_20, 0, 0 },
+    [QT_APPEARANCE]= { "qs_t_appearance", "Appearance", WI_TINT, THEME_FONT_ICON_20, 1, 0 },
     /* opt-in audio/playback tiles (default off; enable in Settings > Controls > Quick Settings) */
     [QT_SHUFFLE]   = { "qs_t_shuffle",   "Shuffle",    LV_SYMBOL_SHUFFLE,   THEME_FONT_UI_20, 0, 1 },
     [QT_FAV]       = { "qs_t_fav",       "Favourite",  WI_HEART,            THEME_FONT_ICON_20,         0, 0 },
@@ -178,6 +179,7 @@ static void tile_short_cb(lv_event_t *e){
         case QT_MODE:      modes_open(); break;
         case QT_BEAM:      cast_ui_open(); break;   /* the picker explains a missing Wi-Fi itself; nothing is sent to the player */
         case QT_SCREENOFF: ui_request_sleep(); screen_show(SCR_SAVER); break;
+        case QT_APPEARANCE: { int was=cfg_get_int("theme_variant",0); cfg_set_int("theme_variant",!was); if(ui_theme_reload_setting("settings","theme_variant",was)!=0) cfg_set_int("theme_variant",was); } break;
         case QT_SHUFFLE: {
             if(ui_book_active()){ ui_toast("Not available in books"); break; }   /* books stay in Single */
             int on = cfg_get_int("work_mode", 0) == 1 ? 0 : 1;                    /* Shuffle <-> Sequential */
