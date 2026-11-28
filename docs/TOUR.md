@@ -226,7 +226,7 @@ Tap the heart on Now Playing, use the current-song context action, or enable the
 
 ### Playlists
 
-Library > Playlists lists saved playlists with song counts. Tap New Playlist and type a name, or use Add to Playlist from a playing song or a displayed album, artist, or genre group; choose a playlist in the picker. Tap a playlist to see its ordered songs, Play and Shuffle buttons, and its menu. Tap a song to play it, hold a song to remove that entry, or use the menu to Edit Name, Export to SD as M3U, or Delete Playlist after confirmation; deleting a playlist leaves music files alone. Settings > Library > Import Playlists searches the card for .m3u and .m3u8 files and imports recognized library tracks, keeping a separately named copy when a same-name list differs. Failed creation, additions, removals and imports report an error; failed creation keeps the keyboard and entered name open so you can retry.
+Library > Playlists lists saved playlists with song counts. Tap New Playlist and type a name, or use Add to Playlist from a playing song or a displayed album, artist, or genre group; choose a playlist in the picker. Tap a playlist to see its ordered songs, Play and Shuffle buttons, and its menu. Tap a song to play it, hold a song to remove that entry, or use the menu to Edit Name, Export to SD as M3U, or Delete Playlist after confirmation; deleting a playlist leaves music files alone. Reordering saved playlists is not available. Settings > Library > Import Playlists searches the card for .m3u and .m3u8 files and imports recognized library tracks, keeping a separately named copy when a same-name list differs. Failed creation, additions, removals and imports report an error; failed creation keeps the keyboard and entered name open so you can retry.
 
 <table>
 <tr>
@@ -334,7 +334,7 @@ Display controls appearance and idle behavior. Changing theme or text size redra
 |---|---|
 | Theme | halo by default; open the list of eight themes. |
 | Appearance | Dark by default; choose Dark or Light. |
-| Accent Colour | Choose cover-derived color or a fixed color. |
+| Accent Colour | Choose a fixed color with the Hue, Saturation and Brightness picker, or use Album Art for a cover-derived accent. Your fixed color applies across built-in and custom themes. |
 | Animations | On by default; switch screen transitions on or off. |
 
 #### Music and Home

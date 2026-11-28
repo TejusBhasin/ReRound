@@ -14,17 +14,17 @@ Each person can configure an optional 1–6 digit lock PIN and owner contact car
 4. Run `python3 tools/configure-reround.py` to generate `ui/reround_config.local.h`.
 5. Build your UI and supply that UI to the installer as described below.
 
-`config/device.local.json`, `ui/reround_config.local.h`, and generated build outputs are ignored by Git. Do not force-add them, commit personal data, or publish a personal binary. Keep an offline recovery path before flashing. If you share a clone, remove your local configuration and rebuild without it first.
+`config/device.local.json`, `ui/reround_config.local.h`, and generated build outputs are ignored by Git. Do not force-add them, commit personal data, or publish a personal binary. Keep an offline recovery path before flashing. Before sharing a clone, remove both local files (`config/device.local.json` and `ui/reround_config.local.h`) and rebuild; deleting only the JSON leaves the generated owner details in the next build.
 
 ## Build and install
 
-The project has two build stages: the native UI cross-build and the host installer build from the Disc's own official firmware ZIP. The cross-build also needs the pinned cross toolchain, helper compiler, FreeType/HarfBuzz inputs, FFmpeg headers, and extracted matching stock sysroot described in [`ui/README.md`](ui/README.md). Example after the required toolchain/dependencies are installed:
+The project has two build stages: the native UI cross-build and the host installer build from the Disc's own official firmware ZIP. The cross-build also needs the pinned cross toolchain, helper compiler, FreeType/HarfBuzz inputs, FFmpeg headers, and extracted matching stock sysroot described in [`ui/README.md`](ui/README.md). After those dependencies are installed, generate any private configuration, then build the UI:
 
 ```sh
 make -C ui mq_ui
 ```
 
-The installer documentation describes how to provide a custom UI with `--ui PATH`, select the matching official firmware ZIP, verify it, enter mask-ROM mode, and restore stock. Follow it exactly; the installer intentionally refuses mismatched or unverified device images. Never disconnect during a flash. Keep the computer awake, and follow the documented recovery wait if the result is uncertain.
+Set up the host installer with `./install.sh`, then use `./diskos-installer doctor` to check its requirements. To use your build, provide `ui/mq_ui` as the custom UI (`--ui PATH`) and select the exact official firmware version already on the Disc. The [installation and recovery guide](docs/INSTALL.md#downgrading-or-installing-your-own-build) explains image verification, mask-ROM mode, restoring stock, and recovery. Follow it before any flash. ReRound-specific changes have not yet passed a complete native build and device check.
 
 ## Search and queue notes
 
@@ -32,7 +32,7 @@ Search supports partial matches across indexed song metadata, genres, file names
 
 ## Project implementation and verification notes
 
-See [ReRound implementation notes](docs/REROUND.md) for inherited features, scope limits, and build requirements.
+See [ReRound implementation notes](docs/REROUND.md) for implemented features, scope limits, and build status. The [feature tour](docs/TOUR.md) describes how to use library search, A–Z browsing, playlists, settings, and lock-screen customization.
 
 ## Existing project documentation
 
