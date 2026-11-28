@@ -642,7 +642,9 @@ lv_color_t theme_on_color(lv_color_t bg){
  * with white ON_ACCENT), so the loop ends. */
 lv_color_t theme_accent_from_rgb(uint32_t rgb){
     rgb &= 0xFFFFFFu;
-    if((g_custom_on && g_custom_fixed_accent) || (g_def && g_def->fixed_accent))
+    /* Fixed-accent themes keep their own accent while cover-derived colour is active, but a
+     * user-selected static colour in Appearance > Accent must override every theme. */
+    if(((g_custom_on && g_custom_fixed_accent) || (g_def && g_def->fixed_accent)) && !ui_accent_is_static())
         return lv_color_hex(g_pal[THEME_CLR_ACCENT_PRIMARY]);                  /* the theme's one accent */
     if(!g_variant && g_preset == 0) return lv_color_hex(rgb);
     uint32_t bg1 = g_pal[THEME_CLR_CANVAS], bg2 = g_pal[THEME_CLR_SURFACE], on = g_pal[THEME_CLR_ON_ACCENT];

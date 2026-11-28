@@ -2577,12 +2577,23 @@ static void book_tick(lv_timer_t *t){
     g_book_last_save = now;
 }
 
-/* Search result tap: ALWAYS play in the all-songs scope. Search spans the whole
- * library and must not inherit a stale Library album/artist/genre drill context. */
+/* Search result tap: play books through the isolated book path, otherwise play music
+ * in the all-songs scope without inheriting a stale Library drill context. */
 static int on_search_play(int id){
-    int pos = mdb_play_pos(id, 1, "");          /* lt=1 = full library */
-    if(pos < 1){ ui_toast("Couldn't find that song"); return 0; }
-    return ui_play_list_tap(1, "", pos, id);
+    char path[TRACK_PATH_MAX];
+    int found=mdb_song_path(id,path,sizeof path);
+    if(found==1 && mdb_is_book_path(path)){
+        int cap=mdb_total_song_count();
+        book_t *books=cap>0?calloc((size_t)cap,sizeof *books):NULL;
+        int n=books?mdb_books(books,cap):-1, ok=0;
+        if(n>0) for(int i=0;i<n;i++) if(books[i].id==id){ ok=ui_play_book(books[i].path,books[i].position_ms); break; }
+        free(books);
+        if(!ok) ui_toast("Couldn't open that audiobook");
+        return ok;
+    }
+    int pos=mdb_play_pos(id,1,"");
+    if(pos<1){ ui_toast("Couldn't find that song"); return 0; }
+    return ui_play_list_tap(1,"",pos,id);
 }
 void ui_set_workmode(int mode){
     if(ui_receiver_in_use()){ ui_toast("Return to Local first"); return; }

@@ -1,6 +1,12 @@
-# diskOS documentation
+# ReRound OS and diskOS documentation
 
-[Back to the diskOS README](../README.md)
+[Back to the ReRound README](../README.md)
+
+## ReRound setup
+
+- [Clone-local PIN and owner-card setup, build steps, and project status](../README.md)
+- [Example local configuration](../config/device.example.json) - safe blank defaults; never add personal details to this tracked example.
+- [ReRound implementation status](REROUND.md) - inherited features, limits, and verification.
 
 ## Install
 
