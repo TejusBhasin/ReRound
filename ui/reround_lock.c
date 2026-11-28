@@ -143,11 +143,11 @@ static void make_key(lv_obj_t *parent,int key,const char *text,int x,int y,int w
     lv_obj_t *t=label(b,text,THEME_FONT_UI_18,THEME_CLR_TEXT_PRIMARY,wide?58:48,wide?34:46);
     lv_obj_center(t);
 }
-static void owner_line(lv_obj_t *parent,int *y,const char *title,const char *value){
+static void owner_line(lv_obj_t *parent,const char *title,const char *value){
     if(!value || !value[0]) return;
     char text[INFO_LINE_MAX]; snprintf(text,sizeof text,"%s: %s",title,value);
-    lv_obj_t *l=label(parent,text,THEME_FONT_UI_14,THEME_CLR_TEXT_PRIMARY,218,34);
-    lv_obj_align(l,LV_ALIGN_TOP_MID,0,*y); *y+=35;
+    lv_obj_t *l=label(parent,text,THEME_FONT_UI_14,THEME_CLR_TEXT_PRIMARY,190,LV_SIZE_CONTENT);
+    lv_obj_set_style_text_align(l,LV_TEXT_ALIGN_LEFT,0);
 }
 static void build_lock(void){
     g_layer=lv_obj_create(lv_layer_top()); lv_obj_remove_style_all(g_layer);
@@ -180,26 +180,38 @@ static void build_lock(void){
     lv_obj_t *it=label(info,"ⓘ OWNER INFO",THEME_FONT_UI_12,THEME_CLR_ON_ACCENT,112,28); lv_obj_center(it);
 
     g_info=lv_obj_create(lv_layer_top()); lv_obj_remove_style_all(g_info);
-    lv_obj_set_size(g_info,270,210); lv_obj_center(g_info);
-    lv_obj_set_style_radius(g_info,20,0);
-    lv_obj_set_style_bg_color(g_info,theme_color(THEME_CLR_SURFACE),0);
+    lv_obj_set_size(g_info,360,360); lv_obj_center(g_info);
+    lv_obj_set_style_bg_color(g_info,theme_color(THEME_CLR_CANVAS),0);
     lv_obj_set_style_bg_opa(g_info,LV_OPA_COVER,0);
-    lv_obj_set_style_border_width(g_info,1,0);
-    lv_obj_set_style_border_color(g_info,theme_color(THEME_CLR_BORDER),0);
-    lv_obj_clear_flag(g_info,LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_flag(g_info,LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_flag(g_info,LV_OBJ_FLAG_EVENT_BUBBLE);
     lv_obj_add_flag(g_info,LV_OBJ_FLAG_HIDDEN);
-    lv_obj_t *head=label(g_info,"Owner information",THEME_FONT_UI_18,THEME_CLR_TEXT_PRIMARY,230,30);
-    lv_obj_align(head,LV_ALIGN_TOP_MID,0,12);
-    int y=48;
-    owner_line(g_info,&y,"Name",REROUND_OWNER_NAME);
-    owner_line(g_info,&y,"Phone",REROUND_OWNER_PHONE);
-    owner_line(g_info,&y,"Email",REROUND_OWNER_EMAIL);
-    owner_line(g_info,&y,REROUND_OWNER_EXTRA_LABEL,REROUND_OWNER_EXTRA_VALUE);
-    owner_line(g_info,&y,"Info",REROUND_OWNER_MESSAGE);
-    lv_obj_t *close=lv_button_create(g_info); lv_obj_remove_style_all(close);
+    lv_obj_t *card=lv_obj_create(g_info); lv_obj_remove_style_all(card);
+    lv_obj_set_size(card,230,260); lv_obj_center(card);
+    lv_obj_set_style_radius(card,20,0);
+    lv_obj_set_style_bg_color(card,theme_color(THEME_CLR_SURFACE),0);
+    lv_obj_set_style_bg_opa(card,LV_OPA_COVER,0);
+    lv_obj_set_style_border_width(card,1,0);
+    lv_obj_set_style_border_color(card,theme_color(THEME_CLR_BORDER),0);
+    lv_obj_clear_flag(card,LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_t *head=label(card,"Owner information",THEME_FONT_UI_18,THEME_CLR_TEXT_PRIMARY,208,30);
+    lv_obj_align(head,LV_ALIGN_TOP_MID,0,8);
+    lv_obj_t *body=lv_obj_create(card); lv_obj_remove_style_all(body);
+    lv_obj_set_size(body,198,168); lv_obj_align(body,LV_ALIGN_TOP_MID,0,44);
+    lv_obj_set_style_pad_all(body,4,0); lv_obj_set_style_pad_row(body,6,0);
+    lv_obj_set_style_bg_opa(body,LV_OPA_TRANSP,0);
+    lv_obj_set_scrollbar_mode(body,LV_SCROLLBAR_MODE_AUTO);
+    lv_obj_set_flex_flow(body,LV_FLEX_FLOW_COLUMN);
+    lv_obj_set_flex_align(body,LV_FLEX_ALIGN_START,LV_FLEX_ALIGN_CENTER,LV_FLEX_ALIGN_START);
+    owner_line(body,"Name",REROUND_OWNER_NAME);
+    owner_line(body,"Phone",REROUND_OWNER_PHONE);
+    owner_line(body,"Email",REROUND_OWNER_EMAIL);
+    owner_line(body,REROUND_OWNER_EXTRA_LABEL,REROUND_OWNER_EXTRA_VALUE);
+    owner_line(body,"Info",REROUND_OWNER_MESSAGE);
+    lv_obj_t *close=lv_button_create(card); lv_obj_remove_style_all(close);
     lv_obj_set_size(close,100,34); lv_obj_set_style_radius(close,17,0);
     lv_obj_set_style_bg_color(close,theme_color(THEME_CLR_STATUS_DANGER),0);
-    lv_obj_set_style_bg_opa(close,LV_OPA_COVER,0); lv_obj_align(close,LV_ALIGN_BOTTOM_MID,0,-10);
+    lv_obj_set_style_bg_opa(close,LV_OPA_COVER,0); lv_obj_align(close,LV_ALIGN_BOTTOM_MID,0,-8);
     lv_obj_add_event_cb(close,owner_info_close,LV_EVENT_CLICKED,NULL);
     lv_obj_t *ct=label(close,"CLOSE",THEME_FONT_UI_14,THEME_CLR_ON_ACCENT,96,32); lv_obj_center(ct);
 }
