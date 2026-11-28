@@ -7,6 +7,7 @@ ReRound OS is a customized diskOS source tree for the FiiO SNOWSKY Disc. The imp
 Each clone can add an optional 1–6 digit PIN and owner card without committing either. Use the instructions in the repository README. The generator stores only a salted PBKDF2-HMAC-SHA256 PIN hash in an ignored local header. The generated device binary still contains owner-card text, since the device must display it; do not publish that build if the details should stay private. The lock is a convenience screen lock, not encryption or protection against someone who can replace/reflash the device software.
 
 The lock asks for the configured PIN on startup and after the configured idle period. It also offers a Lock Now action in Settings > Device > Security. The red owner-info button shows only the fields filled by the clone owner. The idle timeout choices are Off, 15 seconds, 30 seconds, 1 minute, 2 minutes, 5 minutes, 10 minutes, 15 minutes, and 30 minutes.
+Local Up Next currently lets you jump to an upcoming row. AirPlay supports reorder/remove. Local add/remove/reorder still needs a verified stock-player queue mutation path; writing the player-owned queue database directly is intentionally avoided because it could desynchronize playback.
 
 ## What this project inherits
 

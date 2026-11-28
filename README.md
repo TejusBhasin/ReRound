@@ -26,6 +26,10 @@ make -C ui mq_ui
 
 The installer documentation describes how to provide a custom UI with `--ui PATH`, select the matching official firmware ZIP, verify it, enter mask-ROM mode, and restore stock. Follow it exactly; the installer intentionally refuses mismatched or unverified device images. Never disconnect during a flash. Keep the computer awake, and follow the documented recovery wait if the result is uncertain.
 
+## Search and queue notes
+
+Search supports partial matches across indexed song metadata, genres, file names/paths, audiobooks, and saved playlist names, with a cycling sort control. Local Up Next supports jumping to a track; live local queue add/remove/reorder is not implemented because the stock-player mutation path has not been verified.
+
 ## Project implementation and verification notes
 
 See [ReRound implementation notes](docs/REROUND.md) for inherited features, scope limits, and build requirements.

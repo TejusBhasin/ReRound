@@ -208,7 +208,8 @@ int  mdb_album_track_ids(const char *album, int *ids, int cap);   /* unsorted ID
 int  mdb_artist_songs(const char *artist, const mdb_song_t **out, int cap);
 int  mdb_genre_songs(const char *genre, const mdb_song_t **out, int cap);
 
-/* Case-insensitive substring match on title/artist/album. Returns count. */
+/* Case-insensitive substring match on indexed song metadata (title, artist, album, genre) and file path. Returns count. */
+const char *mdb_song_cached_path(const mdb_song_t *song);
 int  mdb_search(const char *q, const mdb_song_t **out, int cap);
 
 /* Favourites (MY_LOVE) and playlists (PLAY_LIST). Both may be empty. */

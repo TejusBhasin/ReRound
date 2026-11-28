@@ -145,7 +145,7 @@ If Wi-Fi disconnects, open Wi-Fi settings from the receiving screen. A failed or
 
 ### Up Next
 
-Open Up Next from the music Options hub to see the current song and the player's upcoming order. Tap the current row to return to Now Playing, or tap an upcoming row to jump there. The list refreshes when the track or play mode changes and reports when the player's queue is being rebuilt. It shows at most 100 upcoming rows, with the rest summarized; local playback has no add, remove, or reorder action. During Beam it shows the remote queue; AirPlay offers the hold actions described above. Choosing a row returns directly to the existing Now Playing screen, without adding another copy to Back history.
+Open Up Next from the music Options hub to see the current song and the player's upcoming order. Tap the current row to return to Now Playing, or tap an upcoming row to jump there. The list refreshes when the track or play mode changes and reports when the player's queue is being rebuilt. It shows at most 100 upcoming rows, with the rest summarized. Local playback currently supports jumping to a row; AirPlay supports the hold actions described above. Local add/remove/reorder is not available because no verified stock-player queue mutation path is implemented. Choosing a row returns directly to the existing Now Playing screen, without adding another copy to Back history.
 
 <table>
 <tr>
@@ -205,7 +205,7 @@ Artist, album artist and album sort tags set the order of Artists, Albums, A-Z a
 
 ### Search and keyboard
 
-Tap Search on Home or in Quick Settings, then tap the wider search field below the page title to open the on-screen keyboard. Search matches indexed song, artist, and album information and shows song results; tap a result to play it, or tap X to clear the query. The keyboard has case, number and symbol, space, backspace, OK, and cancel controls; hold backspace to clear the field. Search shows at most 80 results and asks you to narrow a longer match list. Text over the input limit shows "Text too long" instead of being cut short.
+Tap Search on Home or in Quick Settings, then tap the wider search field below the page title to open the on-screen keyboard. Press Enter to search case-insensitively for partial matches in indexed song title, artist/album artist, album, genre, file path/name, audiobook title/author/path, and saved playlist names. Tap a song or book to play it, or a playlist to open it; tap X to clear. Tap the sort control to cycle through library order, title, artist, album, genre, and file name. Search shows at most 80 results and reports the full match count so you can narrow a longer list. The keyboard has case, number and symbol, space, backspace, OK, and cancel controls; hold backspace to clear the field. Text over the input limit shows "Text too long" instead of being cut short.
 
 <table>
 <tr>

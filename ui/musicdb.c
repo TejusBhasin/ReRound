@@ -3609,13 +3609,20 @@ int mdb_playlists(char names[][MDB_STR], long *ids, int cap){
     return mdb_playlists_counted(names, ids, NULL, cap);
 }
 
+const char *mdb_song_cached_path(const mdb_song_t *song){
+    if(!song || !g_songs || !g_catalog_paths || song < g_songs || song >= g_songs + g_n) return "";
+    int i = (int)(song - g_songs);
+    return g_catalog_paths[i] ? g_catalog_paths[i] : "";
+}
+
 int mdb_search(const char *q, const mdb_song_t **out, int cap){
-    if(!q || !q[0]) return 0;
+    if(!q || !q[0] || !out || cap <= 0) return 0;
     int n = 0;
     for(int i=0;i<g_n && n<cap;i++){
         const mdb_song_t *s = &g_songs[i];
-        if(strcasestr(s->title, q) || strcasestr(s->artist, q) || strcasestr(s->album, q))
-            out[n++] = s;
+        const char *path = g_catalog_paths && g_catalog_paths[i] ? g_catalog_paths[i] : "";
+        if(strcasestr(s->title, q) || strcasestr(s->artist, q) || strcasestr(s->artist_group, q) ||
+           strcasestr(s->album, q) || strcasestr(s->genre, q) || strcasestr(path, q)) out[n++] = s;
     }
     return n;
 }
