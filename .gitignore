@@ -1,0 +1,4 @@
+# Local device settings example
+# Copy to config/device.json and edit in your private clone.
+# Do not commit your real PIN or contact information.
+config/device.json

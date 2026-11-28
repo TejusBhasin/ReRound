@@ -1,0 +1,14 @@
+{
+  "deviceName": "SNOWSKY Disc",
+  "lock": {
+    "enabled": false,
+    "pin": "",
+    "timeoutMinutes": 5
+  },
+  "ownerInfo": {
+    "name": "",
+    "phone": "",
+    "email": "",
+    "message": ""
+  }
+}
