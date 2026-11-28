@@ -1,34 +1,41 @@
 # ReRound OS
 
-A circular-screen custom interface concept for SNOWSKY Disc. This repository currently contains a browser prototype and setup guide. It is not verified firmware and does not install onto hardware.
+ReRound OS is a circular-screen interface project for the FiiO SNOWSKY Disc, based on [diskOS](https://github.com/TejusBhasin/diskOS). It keeps the Disc-specific player, audio controls, five main destinations, settings, library, and recovery-aware installer from its base while applying a charcoal-and-electric-blue default appearance.
 
-## Preview
+> **Device safety:** This repository is not a verified ready-to-flash release. Use only the official FiiO firmware for your exact Disc version and the included installer. Do not flash a binary from an unverified build. Read [the installation and recovery guide](docs/INSTALL.md) and [hardware notes](docs/HARDWARE.md) first. Compatibility of ReRound-specific changes must be built and checked against the device before claiming they work.
 
-Open `prototype/index.html` in a modern browser. No build tools are required. The prototype demonstrates a circular-safe UI, five main sections, swipe-style quick menu, theme toggle, library search, now playing, and configurable lock screen with owner info.
+## Make a personal clone configuration
 
-## Personal device setup
+Each person can configure an optional 1–6 digit lock PIN and owner contact card on their own private clone before building. The PIN is never placed in tracked source: the setup tool converts it to a salted PBKDF2-HMAC-SHA256 hash in an ignored local header. Owner details are compiled into the personal build and appear on the red information button on the lock screen. Anyone who can inspect or copy that build may see those owner details, so only include information you are comfortable displaying publicly on the device.
 
-Copy `config/device.example.json` to `config/device.json` in your own clone and edit it before building. `device.json` is intentionally git-ignored. Never commit a real unlock PIN or private contact details. The example file uses placeholders only. PIN configuration is local customization and the present browser prototype is not a secure lock; it does not store or enforce a PIN.
+1. Keep your clone private while adding personal details.
+2. Run `python3 tools/configure-reround.py --init`.
+3. Edit the ignored file `config/device.local.json`: set `pin` to 1–6 digits, set owner fields you want shown, and choose `lockTimeoutIndex` (0 = off; 1–8 = 15 seconds through 30 minutes).
+4. Run `python3 tools/configure-reround.py` to generate `ui/reround_config.local.h`.
+5. Build your UI and supply that UI to the installer as described below.
 
-Configure a 1–6 digit PIN and timeout in your local device configuration. The lock screen's red information button can show the owner fields you choose. Avoid publishing phone numbers or other personal information in a public clone.
+`config/device.local.json`, `ui/reround_config.local.h`, and generated build outputs are ignored by Git. Do not force-add them, commit personal data, or publish a personal binary. Keep an offline recovery path before flashing. If you share a clone, remove your local configuration and rebuild without it first.
 
-## Current status and hardware support
+## Build and install
 
-No device firmware, SDK, hardware documentation, or build environment was present when this repository was inspected. The project therefore cannot yet provide a flashable image or promise compatibility, playback behavior, battery life, screen-off playback, wake behavior, buttons, updates, or restore. Verify the exact SNOWSKY Disc hardware, display dimensions/touch behavior, existing firmware functions, audio stack, and supported boot/flash/restore path before implementing those hardware-dependent features.
+The project has two build stages: the native UI cross-build and the host installer build from the Disc's own official firmware ZIP. The cross-build also needs the pinned cross toolchain, helper compiler, FreeType/HarfBuzz inputs, FFmpeg headers, and extracted matching stock sysroot described in [`ui/README.md`](ui/README.md). Example after the required toolchain/dependencies are installed:
 
-## Planned implementation
+```sh
+make -C ui mq_ui
+```
 
-1. Identify and document device model/revision, screen geometry, input controls, audio hardware, boot chain, and recovery method.
-2. Obtain the existing firmware/source and toolchain; inventory every original screen and function before changes.
-3. Implement the UI in the supported runtime: five sections, circular clipping-safe layouts, dashboard, A–Z picker, paged QWERTY, Enter-triggered partial search, result sorting, queue controls, quick settings, and redesigned settings.
-4. Add theme persistence and clone-local device configuration; implement lock PIN storage safely on-device, timeout policy, owner info screen, and lock interactions only after the target runtime supports them.
-5. Integrate player controls, background playback, screen-off behavior, wake-to-player, button/touch mapping, power-saving behavior, manual updates and computer-based recovery using documented device APIs.
-6. Build, test in emulator and on hardware, verify round-screen clipping, audio/power behavior, update and recovery paths, and publish reproducible installation instructions only after compatibility is confirmed.
+The installer documentation describes how to provide a custom UI with `--ui PATH`, select the matching official firmware ZIP, verify it, enter mask-ROM mode, and restore stock. Follow it exactly; the installer intentionally refuses mismatched or unverified device images. Never disconnect during a flash. Keep the computer awake, and follow the documented recovery wait if the result is uncertain.
 
-## Repository layout
+## Project implementation and verification notes
 
-- `prototype/` — interactive browser-only design prototype.
-- `config/device.example.json` — safe placeholder template for clone-local settings.
-- `docs/IMPLEMENTATION_PLAN.md` — evidence needed and phased implementation details.
+See [ReRound implementation notes](docs/REROUND.md) for inherited features, scope limits, and build requirements.
 
-This project is not affiliated with or endorsed by the device manufacturer.
+## Existing project documentation
+
+- [Installation, flashing, and recovery](docs/INSTALL.md)
+- [Hardware facts and verification](docs/HARDWARE.md)
+- [Feature tour](docs/TOUR.md)
+- [Privacy](docs/PRIVACY.md)
+- [License and notices](NOTICE.md)
+
+ReRound OS retains the upstream GPL-3.0-or-later license and notices. FiiO firmware and generated device images are not included in this repository.

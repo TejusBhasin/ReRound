@@ -1,0 +1,30 @@
+# Build artifacts
+*.o
+*.d
+*.log
+
+# Compiled binaries (main UI + on-device tools)
+ipodos-ui
+fbshot
+mqfeed
+mqsend
+touchcap
+touchdisc
+
+# Backups / scratch
+*.bak
+*.working.bak
+*.raw
+
+# Font source blobs (fonts are shipped as generated font_*.c arrays)
+*.ttf
+config.mk
+mq_ui.debug
+mq_ui.manifest
+# host test binaries (built under tests/)
+tests/config_test
+tests/playstate_test
+
+# UI and FreeType build products
+mq_ui
+third_party/out/
