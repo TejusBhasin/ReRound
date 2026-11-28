@@ -4,6 +4,8 @@ ReRound OS is a circular-screen interface project for the FiiO SNOWSKY Disc, bas
 
 > **Device safety:** This repository is not a verified ready-to-flash release. Use only the official FiiO firmware for your exact Disc version and the included installer. Do not flash a binary from an unverified build. Read [the installation and recovery guide](docs/INSTALL.md) and [hardware notes](docs/HARDWARE.md) first. Compatibility of ReRound-specific changes must be built and checked against the device before claiming they work.
 
+New here? Start with the [beginner setup and restore guide](settingup.md).
+
 ## Make a personal clone configuration
 
 Each person can configure an optional 1–6 digit lock PIN and owner contact card on their own private clone before building. The PIN is never placed in tracked source: the setup tool converts it to a salted PBKDF2-HMAC-SHA256 hash in an ignored local header. Owner details are compiled into the personal build and appear on the red information button on the lock screen. Anyone who can inspect or copy that build may see those owner details, so only include information you are comfortable displaying publicly on the device.
