@@ -15,7 +15,7 @@
 FROM debian:12-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        build-essential ca-certificates git wget xz-utils bzip2 patch rsync file \
+        build-essential ca-certificates git wget xz-utils bzip2 patch rsync file python3 \
     && rm -rf /var/lib/apt/lists/*
 
 # Retry downloads; the upstream musl release host can time out on CI runners.
