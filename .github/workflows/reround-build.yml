@@ -14,6 +14,14 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
+      - name: Validate source and required build inputs
+        run: |
+          set -eu
+          python3 -m compileall -q ui/tools
+          make -C ui check-theme
+          test -f ui/lvgl/lvgl.h
+          test -f ui/tools/diskos_audiodec.c
+          echo 'Source preflight passed; stock firmware inputs are still required for a complete build.' >> "$GITHUB_STEP_SUMMARY"
       - name: Prepare Docker builder
         uses: docker/setup-buildx-action@v3
       - name: Build and cache pinned toolchain
