@@ -15,7 +15,7 @@
 FROM debian:12-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        build-essential ca-certificates git wget xz-utils bzip2 patch rsync file python3 \
+        build-essential ca-certificates git wget xz-utils bzip2 patch rsync file python3 gcc-mipsel-linux-gnu binutils-mipsel-linux-gnu \
     && rm -rf /var/lib/apt/lists/*
 
 # Retry downloads; the upstream musl release host can time out on CI runners.
@@ -52,6 +52,12 @@ RUN git clone "$MCM_URL" /tmp/mcm \
     && cd / && rm -rf /tmp/mcm /tmp/mcm-config.mak /tmp/mcm-cxx.mak
 ENV CROSS=/opt/mipsel-n2008-musl-cross/bin/mipsel-linux-musl-
 ENV HB_CROSS=/opt/mipsel-n2008-cxx-musl-cross/bin/mipsel-linux-musl-
+
+# Public FFmpeg archive, pinned by the native build recipe.
+RUN mkdir -p /opt/ffmpeg-headers \
+    && wget --timeout=60 --tries=3 -O /opt/ffmpeg-headers/ffmpeg-4.2.2.tar.xz https://ffmpeg.org/releases/ffmpeg-4.2.2.tar.xz \
+    && echo 'cb754255ab0ee2ea5f66f8850e1bd6ad5cac1cd855d0a2f4990fb8c668b0d29c  /opt/ffmpeg-headers/ffmpeg-4.2.2.tar.xz' | sha256sum -c -
+ENV STOCK_AV_HEADERS=/opt/ffmpeg-headers/ffmpeg-4.2.2.tar.xz
 
 WORKDIR /src
 # FreeType is built from the pruned in-tree sources with the same pinned compiler.
