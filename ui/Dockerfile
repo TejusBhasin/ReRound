@@ -18,6 +18,23 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential ca-certificates git wget xz-utils bzip2 patch rsync file \
     && rm -rf /var/lib/apt/lists/*
 
+# Retry downloads; the upstream musl release host can time out on CI runners.
+# musl-cross-make still verifies the archive against its pinned SHA-1.
+RUN printf '%s\n' '#!/bin/sh' \
+    'set -eu' \
+    'out="$3"; url="$4"' \
+    'case "$url" in' \
+    '  https://musl.libc.org/releases/*)' \
+    '    name="${url##*/}"' \
+    '    for mirror in "https://distfiles.alpinelinux.org/distfiles/edge/$name" "$url"; do' \
+    '      rm -f "$out"' \
+    '      if wget --timeout=30 --tries=2 -c -O "$out" "$mirror"; then exit 0; fi' \
+    '    done' \
+    '    exit 1 ;;' \
+    '  *) exec wget --timeout=60 --tries=3 "$@" ;;' \
+    'esac' > /usr/local/bin/mcm-download \
+    && chmod +x /usr/local/bin/mcm-download
+
 ARG MCM_URL=https://github.com/richfelker/musl-cross-make.git
 ARG MCM_COMMIT=227df8b99103f9c59f6570babf892978e293082f
 COPY toolchain/mcm-config.mak toolchain/mcm-cxx.mak /tmp/
@@ -25,13 +42,13 @@ RUN git clone "$MCM_URL" /tmp/mcm \
     && cd /tmp/mcm && git checkout --detach "$MCM_COMMIT" \
     && test "$(git rev-parse HEAD)" = "$MCM_COMMIT" \
     && cp /tmp/mcm-config.mak config.mak \
-    && make -j"$(nproc)" && make install \
+    && make -j2 DL_CMD="mcm-download -c -O" && make install \
     && cd / && rm -rf /tmp/mcm
 RUN git clone "$MCM_URL" /tmp/mcm \
     && cd /tmp/mcm && git checkout --detach "$MCM_COMMIT" \
     && test "$(git rev-parse HEAD)" = "$MCM_COMMIT" \
     && cat /tmp/mcm-config.mak /tmp/mcm-cxx.mak > config.mak \
-    && make -j"$(nproc)" && make install \
+    && make -j2 DL_CMD="mcm-download -c -O" && make install \
     && cd / && rm -rf /tmp/mcm /tmp/mcm-config.mak /tmp/mcm-cxx.mak
 ENV CROSS=/opt/mipsel-n2008-musl-cross/bin/mipsel-linux-musl-
 ENV HB_CROSS=/opt/mipsel-n2008-cxx-musl-cross/bin/mipsel-linux-musl-
